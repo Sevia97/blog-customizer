@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import clsx from 'clsx';
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { RadioGroup } from 'src/ui/radio-group';
@@ -84,56 +85,74 @@ export const ArticleParamsForm = () => {
       <ArrowButton isOpen={isOpen} onClick={handleToggleSidebar} />
       <aside 
         ref={sidebarRef}
-        className={`${styles.container} ${isOpen ? styles.container_open : ''}`}
+        className={clsx(
+          styles.container,
+          { [styles.container_open]: isOpen }
+        )}
       >
         <form className={styles.form} onSubmit={handleApply} onReset={handleReset}>
-          <Text as="h2" size={31} weight={800} uppercase>
-            Задайте параметры
-          </Text>
+          <div className={styles.formTitle}>
+            <Text as="h2" size={31} weight={800} uppercase>
+              Задайте параметры
+            </Text>
+          </div>
           
-          <Select
-            title="Шрифт"
-            selected={formState.fontFamilyOption}
-            options={fontFamilyOptions}
-            onChange={handleFontFamilyChange}
-          />
-          
-          <Separator />
-          
-          <RadioGroup
-            title="Размер шрифта"
-            name="fontSize"
-            options={fontSizeOptions}
-            selected={formState.fontSizeOption}
-            onChange={handleFontSizeChange}
-          />
-          
-          <Separator />
-          
-          <Select
-            title="Цвет шрифта"
-            selected={formState.fontColor}
-            options={fontColors}
-            onChange={handleFontColorChange}
-          />
-          
-          <Separator />
-          
-          <Select
-            title="Цвет фона"
-            selected={formState.backgroundColor}
-            options={backgroundColors}
-            onChange={handleBackgroundColorChange}
-          />
-          
-          <Separator />
-          
-          <Select
-            title="Ширина контента"
-            selected={formState.contentWidth}
-            options={contentWidthArr}
-            onChange={handleContentWidthChange}
-          />
+          {/* Контейнер для элементов формы с отступами 50px */}
+          <div className={styles.formContent}>
+            {/* Шрифт */}
+            <div className={styles.formGroup}>
+              <Select
+                title="Шрифт"
+                selected={formState.fontFamilyOption}
+                options={fontFamilyOptions}
+                onChange={handleFontFamilyChange}
+              />
+            </div>
+            
+            {/* Размер шрифта */}
+            <div className={styles.formGroup}>
+              <RadioGroup
+                title="Размер шрифта"
+                name="fontSize"
+                options={fontSizeOptions}
+                selected={formState.fontSizeOption}
+                onChange={handleFontSizeChange}
+              />
+            </div>
+            
+            {/* Цвет шрифта */}
+            <div className={styles.formGroup}>
+              <Select
+                title="Цвет шрифта"
+                selected={formState.fontColor}
+                options={fontColors}
+                onChange={handleFontColorChange}
+              />
+            </div>
+            
+            {/* Hазделитель между цветом шрифта и цветом фона */}
+            <Separator />
+            
+            {/* Цвет фона */}
+            <div className={styles.formGroup}>
+              <Select
+                title="Цвет фона"
+                selected={formState.backgroundColor}
+                options={backgroundColors}
+                onChange={handleBackgroundColorChange}
+              />
+            </div>
+            
+            {/* Ширина контента */}
+            <div className={styles.formGroup}>
+              <Select
+                title="Ширина контента"
+                selected={formState.contentWidth}
+                options={contentWidthArr}
+                onChange={handleContentWidthChange}
+              />
+            </div>
+          </div>
           
           <div className={styles.bottomContainer}>
             <Button title='Сбросить' htmlType='reset' type='clear' />
